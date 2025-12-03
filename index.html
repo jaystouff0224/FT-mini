@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mini FaceTime (GitHub Pages)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main>
+    <h1>Mini FaceTime (no backend)</h1>
+
+    <div class="controls">
+      <label for="roomId">Room ID</label>
+      <input id="roomId" placeholder="room name (share link)" />
+      <button id="joinBtn">Join / Create</button>
+      <button id="leaveBtn" disabled>Leave</button>
+      <button id="shareBtn">Share link</button>
+    </div>
+
+    <div class="status" id="status">Status: idle</div>
+
+    <div class="videos">
+      <div class="video-box">
+        <h2>You</h2>
+        <video id="localVideo" autoplay muted playsinline></video>
+      </div>
+      <div class="video-box">
+        <h2>Other</h2>
+        <video id="remoteVideo" autoplay playsinline></video>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="toggleAudio" disabled>Mute</button>
+      <button id="toggleVideo" disabled>Stop Video</button>
+    </div>
+
+    <p class="notes">
+      You must add your Firebase config into client.js (we included yours). GitHub Pages provides HTTPS so browsers allow camera access.
+    </p>
+  </main>
+
+  <!-- Firebase (compat) -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
+
+  <script src="client.js"></script>
+</body>
+</html>
